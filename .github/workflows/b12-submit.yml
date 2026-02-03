@@ -1,0 +1,29 @@
+name: B12 Application Submission
+
+on:
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run submission script
+        env:
+          APPLICANT_NAME: "Julian Kunzig"
+          APPLICANT_EMAIL: "julian.kunzig03@gmail.com"
+          RESUME_LINK: "https://www.linkedin.com/in/julian-akf/"
+          REPOSITORY_LINK: "https://github.com/julian-kunzig/B12-Apply"
+          ACTION_RUN_LINK: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: python submit.py
